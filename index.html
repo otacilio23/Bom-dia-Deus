@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caixinha Ota</title>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+position:relative;
+color:#fff;
+transition:background-image 1s ease-in-out;
+}
+
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(2px);
+}
+
+.container{
+position:relative;
+z-index:2;
+width:90%;
+max-width:650px;
+text-align:center;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(8px);
+box-shadow:0 0 25px rgba(255,255,255,0.15);
+}
+
+h1{
+font-size:42px;
+margin-bottom:20px;
+text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+#dataAtual{
+font-size:22px;
+font-weight:bold;
+margin-bottom:25px;
+text-shadow:0 0 12px rgba(0,0,0,0.9);
+}
+
+.versiculo{
+font-size:34px;
+font-weight:bold;
+line-height:1.5;
+text-shadow:0 0 15px rgba(0,0,0,1);
+opacity:0;
+transform:translateY(50px) scale(0.8);
+animation:entrada 2s ease forwards;
+}
+
+#oracao{
+margin-top:25px;
+font-size:24px;
+line-height:1.6;
+font-style:italic;
+text-shadow:0 0 12px rgba(0,0,0,1);
+opacity:0;
+animation:entrada 2.5s ease forwards;
+}
+
+@keyframes entrada{
+0%{
+opacity:0;
+transform:translateY(50px) scale(0.8);
+}
+100%{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+canvas{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+}
+
+.luz{
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+background:radial-gradient(circle, rgba(255,255,255,0.35), transparent 70%);
+filter:blur(10px);
+animation:brilho 4s infinite alternate;
+z-index:1;
+}
+
+@keyframes brilho{
+0%{transform:scale(1);opacity:0.5;}
+100%{transform:scale(1.3);opacity:0.9;}
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="particulas"></canvas>
+<div class="luz"></div>
+
+<div class="container">
+<h1>Caixinha Ota</h1>
+<div id="dataAtual"></div>
+<div class="versiculo" id="versiculo"></div>
+<div id="oracao"></div>
+</div>
+
+<script>
+
+const mensagens = [
+{
+versiculo:"Isaías 41:10 — Não temas, porque eu sou contigo.",
+oracao:"Senhor, fortalece meu coração e me ajuda a confiar mais em Ti a cada dia. Amém.",
+fundo:"https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1400&auto=format&fit=crop"
+},
+{
+versiculo:"Salmos 23:1 — O Senhor é o meu pastor; nada me faltará.",
+oracao:"Pai amado, guia meus passos e renova minha esperança diariamente. Amém.",
+fundo:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop"
+},
+{
+versiculo:"Filipenses 4:13 — Tudo posso naquele que me fortalece.",
+oracao:"Deus, concede-me força para vencer cada desafio deste dia. Amém.",
+fundo:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1400&auto=format&fit=crop"
+},
+{
+versiculo:"João 14:27 — Deixo-vos a paz, a minha paz vos dou.",
+oracao:"Senhor, derrama tua paz sobre minha vida e minha família. Amém.",
+fundo:"https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1400&auto=format&fit=crop"
+},
+{
+versiculo:"Romanos 8:28 — Todas as coisas cooperam para o bem.",
+oracao:"Pai, mesmo sem entender tudo, eu confio em teus planos. Amém.",
+fundo:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1400&auto=format&fit=crop"
+}
+];
+
+const hoje = new Date();
+const dia = String(hoje.getDate()).padStart(2,'0');
+const mes = String(hoje.getMonth()+1).padStart(2,'0');
+const ano = hoje.getFullYear();
+const dataFormatada = `${dia}/${mes}/${ano}`;
+
+document.getElementById('dataAtual').innerText = dataFormatada;
+
+const indice = Math.floor((hoje - new Date('2026-05-08')) / (1000*60*60*24)) % mensagens.length;
+const mensagem = mensagens[Math.abs(indice)];
+
+document.body.style.backgroundImage = `url('${mensagem.fundo}')`;
+
+document.getElementById('versiculo').innerText = mensagem.versiculo;
+document.getElementById('oracao').innerText = mensagem.oracao;
+
+// Áudios espirituais
+const piano = new Audio('https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b0e3f.mp3');
+const coral = new Audio('https://cdn.pixabay.com/download/audio/2022/11/01/audio_6c7e4f2c6e.mp3');
+const celestial = new Audio('https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b7b0f4a.mp3');
+
+piano.volume = 0.2;
+coral.volume = 0;
+celestial.volume = 0.2;
+coral.loop = true;
+
+function fadeCoral(){
+let volume = 0;
+const intervalo = setInterval(()=>{
+volume += 0.01;
+if(volume >= 0.08){
+volume = 0.08;
+clearInterval(intervalo);
+}
+coral.volume = volume;
+},200);
+}
+
+window.addEventListener('click',()=>{
+piano.play();
+celestial.play();
+if(coral.paused){
+coral.play();
+fadeCoral();
+}
+},{once:true});
+
+// partículas
+const canvas = document.getElementById('particulas');
+const ctx = canvas.getContext('2d');
+let w,h,particles;
+
+function resize(){
+w = canvas.width = window.innerWidth;
+h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize',resize);
+resize();
+
+function criarParticulas(){
+particles = Array.from({length:80},()=>({
+x:Math.random()*w,
+y:Math.random()*h,
+r:Math.random()*3+1,
+v:Math.random()*0.5+0.2,
+a:Math.random()*0.5+0.2
+}));
+}
+criarParticulas();
+
+function animar(){
+ctx.clearRect(0,0,w,h);
+particles.forEach(p=>{
+p.y -= p.v;
+if(p.y < -10){
+p.y = h+10;
+p.x = Math.random()*w;
+}
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+ctx.fill();
+});
+requestAnimationFrame(animar);
+}
+animar();
+
+</script>
+</body>
+</html>
